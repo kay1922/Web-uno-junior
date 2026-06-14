@@ -279,18 +279,42 @@ wss.on('connection', (ws) => {
         notify(room, `${left.name} вышел из лобби`);
       }
       broadcastState(room);
-      return;
+    } else {
+      // мог быть в очереди
+      const qi = room.queue.findIndex((q) => q.ws === ws);
+      if (qi !== -1) {
+        const left = room.queue.splice(qi, 1)[0];
+        notify(room, `${left.name} вышел из очереди`);
+        sendQueued(room);
+        broadcastState(room);
+      }
     }
-    // мог быть в очереди
-    const qi = room.queue.findIndex((q) => q.ws === ws);
-    if (qi !== -1) {
-      const left = room.queue.splice(qi, 1)[0];
-      notify(room, `${left.name} вышел из очереди`);
-      sendQueued(room);
-      broadcastState(room);
-    }
+    maybeCleanupRoom(room); // пустую комнату удалим (с отсрочкой)
   });
 });
+
+// есть ли в комнате живые люди (среди игроков или в очереди); боты не считаются
+function roomHasPeople(room) {
+  const open = (ws) => ws && ws.readyState === ws.OPEN;
+  return room.players.some((p) => !p.isBot && open(p.ws)) || room.queue.some((q) => open(q.ws));
+}
+
+// удалить пустую комнату через ROOM_GRACE_MS, если в ней так никто и не появится
+const ROOM_GRACE_MS = Number(process.env.ROOM_GRACE_MS) || 300000; // 5 минут — на случай, если отвлеклись
+function maybeCleanupRoom(room) {
+  if (roomHasPeople(room)) {
+    if (room.cleanupTimer) { clearTimeout(room.cleanupTimer); room.cleanupTimer = null; }
+    return;
+  }
+  if (room.cleanupTimer) return; // уже запланировано
+  room.cleanupTimer = setTimeout(() => {
+    room.cleanupTimer = null;
+    if (roomHasPeople(room)) return; // кто-то вернулся за это время
+    if (room.botTimer) { clearTimeout(room.botTimer); room.botTimer = null; }
+    rooms.delete(room.code);
+    console.log(`Комната "${room.code}" удалена (пустая, прошло ${ROOM_GRACE_MS} мс)`);
+  }, ROOM_GRACE_MS);
+}
 
 function handleMessage(ws, msg) {
   if (msg.type === 'join') {
@@ -299,6 +323,8 @@ function handleMessage(ws, msg) {
     const room = getRoom(code);
 
     ws.meta.room = room;
+    // кто-то зашёл — отменяем запланированное удаление комнаты
+    if (room.cleanupTimer) { clearTimeout(room.cleanupTimer); room.cleanupTimer = null; }
 
     // тот же игрок (по имени) — возврат в игру/лобби, даже если старое соединение зависло
     const existing = room.players.find((pl) => pl.name === name);

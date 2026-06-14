@@ -244,9 +244,9 @@ html, body {
 .mini-btn:disabled { opacity: 0.5; cursor: default; box-shadow: 0 3px 0 #c97e00; }
 
 .toast {
-  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
-  background: rgba(0,0,0,0.85); color: #fff; padding: 12px 20px; border-radius: 999px;
-  font-size: 15px; z-index: 60; max-width: 90%; text-align: center;
+  position: fixed; top: 64px; left: 50%; transform: translateX(-50%);
+  background: rgba(0,0,0,0.85); color: #fff; padding: 10px 18px; border-radius: 999px;
+  font-size: 15px; z-index: 60; max-width: 92%; text-align: center;
   transition: opacity .3s; pointer-events: none;
 }
 
