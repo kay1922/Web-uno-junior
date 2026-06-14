@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="0%" r="100%">
+      <stop offset="0%" stop-color="#2d1b69"/>
+      <stop offset="100%" stop-color="#1b1140"/>
+    </radialGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- Логотип -->
+  <g transform="translate(600,150)" text-anchor="middle">
+    <text x="3" y="3" font-size="96" font-weight="900" fill="#000" opacity="0.25" transform="rotate(-4)">UNO</text>
+    <text x="0" y="0" font-size="96" font-weight="900" fill="#fdd835" transform="rotate(-4)" stroke="#e53935" stroke-width="2">UNO</text>
+    <text x="0" y="48" font-size="40" font-weight="800" fill="#ffffff" transform="rotate(2)">Junior</text>
+  </g>
+  <text x="600" y="232" text-anchor="middle" font-size="26" fill="#ffffff" opacity="0.85">Для 2–4 игроков или с компьютером 🎈</text>
+
+  <!-- Карты -->
+  <g filter="url(#sh)">
+    <!-- red 5 -->
+    <g transform="translate(250,300) rotate(-10)">
+      <rect width="150" height="220" rx="20" fill="#ffffff"/>
+      <rect x="10" y="10" width="130" height="200" rx="14" fill="#e53935"/>
+      <text x="75" y="135" text-anchor="middle" font-size="96" font-weight="900" fill="#fff">5</text>
+      <text x="26" y="48" font-size="30" font-weight="900" fill="#fff">5</text>
+    </g>
+    <!-- yellow 3 -->
+    <g transform="translate(420,290) rotate(-4)">
+      <rect width="150" height="220" rx="20" fill="#ffffff"/>
+      <rect x="10" y="10" width="130" height="200" rx="14" fill="#fdd835"/>
+      <text x="75" y="135" text-anchor="middle" font-size="96" font-weight="900" fill="#5a4500">3</text>
+      <text x="26" y="48" font-size="30" font-weight="900" fill="#5a4500">3</text>
+    </g>
+    <!-- green +2 -->
+    <g transform="translate(590,286) rotate(2)">
+      <rect width="150" height="220" rx="20" fill="#ffffff"/>
+      <rect x="10" y="10" width="130" height="200" rx="14" fill="#43a047"/>
+      <text x="75" y="132" text-anchor="middle" font-size="68" font-weight="900" fill="#fff">+2</text>
+      <text x="26" y="48" font-size="26" font-weight="900" fill="#fff">+2</text>
+    </g>
+    <!-- blue skip -->
+    <g transform="translate(760,290) rotate(8)">
+      <rect width="150" height="220" rx="20" fill="#ffffff"/>
+      <rect x="10" y="10" width="130" height="200" rx="14" fill="#1e88e5"/>
+      <text x="75" y="148" text-anchor="middle" font-size="96" font-weight="900" fill="#fff">⊘</text>
+    </g>
+    <!-- wild -->
+    <g transform="translate(930,300) rotate(13)">
+      <rect width="150" height="220" rx="20" fill="#ffffff"/>
+      <clipPath id="wc"><rect x="10" y="10" width="130" height="200" rx="14"/></clipPath>
+      <g clip-path="url(#wc)">
+        <rect x="10" y="10" width="65" height="100" fill="#e53935"/>
+        <rect x="75" y="10" width="65" height="100" fill="#fdd835"/>
+        <rect x="10" y="110" width="65" height="100" fill="#43a047"/>
+        <rect x="75" y="110" width="65" height="100" fill="#1e88e5"/>
+      </g>
+      <text x="75" y="135" text-anchor="middle" font-size="70">🌈</text>
+    </g>
+  </g>
+
+  <!-- Плашка «Твой ход» -->
+  <g transform="translate(600,576)" text-anchor="middle">
+    <rect x="-150" y="-34" width="300" height="64" rx="32" fill="#43a047" stroke="#fff" stroke-width="4"/>
+    <text x="0" y="8" font-size="30" font-weight="900" fill="#fff">🎯 Твой ход!</text>
+  </g>
+</svg>

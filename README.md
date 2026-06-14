@@ -1,8 +1,19 @@
 # UNO Junior 🎈
 
+[![Build Docker image](https://github.com/kay1922/Web-uno-junior/actions/workflows/docker-image.yml/badge.svg)](https://github.com/kay1922/Web-uno-junior/actions/workflows/docker-image.yml)
+![Node](https://img.shields.io/badge/Node.js-20-339933?logo=node.js&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
+![Players](https://img.shields.io/badge/players-2--4%20%2B%20боты-fdd835)
+
+![Превью UNO Junior](docs/preview.svg)
+
+> Иллюстрация интерфейса (не скриншот).
+
 Веб-игра в UNO Junior для **2–4 игроков**: каждый со своего устройства
 (ноутбук, телефон, планшет). Вся логика игры на сервере, поэтому все
 устройства всегда видят одно и то же.
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/kay1922/Web-uno-junior)
 
 Игроки собираются в **лобби** (общее название комнаты), и любой нажимает
 «Начать игру», когда все на месте. Пока партия не началась, можно добавить
@@ -46,9 +57,18 @@ docker compose up --build
 
 ## Доступ через интернет (не только дома)
 
-Тот же Docker-образ можно задеплоить на бесплатный хостинг (Render, Railway, Fly.io)
-— они умеют собирать по `Dockerfile`. Платформа сама даст HTTPS-адрес,
-а в коде порт берётся из переменной `PORT`, так что менять ничего не нужно.
+**Render (в один клик).** Нажми кнопку «Deploy to Render» вверху — она прочитает
+готовый `render.yaml` (Blueprint) и развернёт сервис по `Dockerfile` на бесплатном
+плане. Платформа сама задаст `PORT` и выдаст HTTPS-адрес.
+
+**Готовый Docker-образ.** При каждом пуше в `main` GitHub Actions
+(`.github/workflows/docker-image.yml`) собирает и публикует образ в GHCR:
+```bash
+docker run -p 3000:3000 ghcr.io/kay1922/web-uno-junior:latest
+```
+
+**Любой другой хостинг.** Railway / Fly.io и пр. умеют собирать по `Dockerfile`;
+порт берётся из переменной `PORT`, менять ничего не нужно.
 
 Если хочешь быстро открыть локальный сервер наружу (временно), удобно через туннель:
 ```bash

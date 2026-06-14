@@ -1,0 +1,11 @@
+# Render Blueprint — деплой одним кликом.
+# Подключи репозиторий на https://render.com → New → Blueprint, Render сам прочитает этот файл.
+# Порт берётся из переменной PORT, которую Render задаёт автоматически.
+services:
+  - type: web
+    name: uno-junior
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    autoDeploy: true
