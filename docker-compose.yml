@@ -1,0 +1,9 @@
+services:
+  uno:
+    build: .
+    container_name: uno-junior
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+    restart: unless-stopped

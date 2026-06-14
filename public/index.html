@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1b1140" />
+  <title>UNO Junior</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Экран входа -->
+  <div id="join-screen" class="screen">
+    <div class="join-card">
+      <h1 class="logo">UNO <span>Junior</span></h1>
+      <p class="subtitle">Для 2–4 игроков или с компьютером 🎈</p>
+      <label>Как тебя зовут?</label>
+      <input id="name-input" type="text" placeholder="Например: Мама" maxlength="16" autocomplete="off" />
+      <label>Название комнаты <small>(одинаковое у обоих)</small></label>
+      <input id="room-input" type="text" placeholder="family" maxlength="20" autocomplete="off" />
+      <button id="join-btn" class="big-btn">Играть!</button>
+      <p id="join-error" class="error"></p>
+    </div>
+  </div>
+
+  <!-- Игровой экран -->
+  <div id="game-screen" class="screen hidden">
+    <header class="topbar">
+      <div id="opponents" class="opponents"></div>
+      <div id="turn-indicator" class="turn">…</div>
+    </header>
+
+    <main class="table">
+      <div class="pile">
+        <button id="deck" class="card back" title="Взять карту">
+          <span class="deck-count" id="deck-count"></span>
+        </button>
+        <div id="discard" class="card discard-card"></div>
+      </div>
+      <div id="color-indicator" class="color-indicator"></div>
+    </main>
+
+    <section class="hand-area">
+      <div id="hand" class="hand"></div>
+    </section>
+
+    <!-- Выбор цвета для wild -->
+    <div id="color-picker" class="overlay hidden">
+      <div class="picker-box">
+        <p>Выбери цвет 🌈</p>
+        <div class="picker-colors">
+          <button class="pick" data-color="red"></button>
+          <button class="pick" data-color="yellow"></button>
+          <button class="pick" data-color="green"></button>
+          <button class="pick" data-color="blue"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Победа -->
+    <div id="win-overlay" class="overlay hidden">
+      <div class="win-box">
+        <div id="win-emoji">🏆</div>
+        <h2 id="win-text">Победа!</h2>
+        <button id="restart-btn" class="big-btn">Играть ещё раз</button>
+      </div>
+    </div>
+
+    <!-- Очередь: партия уже идёт, ждём её окончания -->
+    <div id="queue-overlay" class="overlay hidden">
+      <div class="wait-box">
+        <div class="spinner"></div>
+        <p>Идёт партия — ты в очереди ⏳</p>
+        <p class="hint" id="queue-hint"></p>
+        <p class="hint">Как только текущая игра закончится, ты автоматически попадёшь в лобби.</p>
+      </div>
+    </div>
+
+    <!-- Лобби: ждём игроков, можно начать -->
+    <div id="lobby-overlay" class="overlay hidden">
+      <div class="lobby-box">
+        <h2>Лобби 🎈</h2>
+        <ul id="lobby-players" class="lobby-players"></ul>
+        <div class="bot-controls">
+          <select id="bot-difficulty" aria-label="Сложность компьютера">
+            <option value="easy">Лёгкий</option>
+            <option value="medium" selected>Средний</option>
+            <option value="hard">Сложный</option>
+          </select>
+          <button id="add-bot-btn" class="mini-btn">+ Компьютер 🤖</button>
+        </div>
+        <p class="hint" id="lobby-hint"></p>
+        <button id="start-btn" class="big-btn">Начать игру</button>
+      </div>
+    </div>
+
+    <!-- Всплывающее окно «Твой ход» -->
+    <div id="turn-popup" class="turn-popup hidden">
+      <div class="turn-popup-box">
+        <div class="turn-popup-emoji">🎯</div>
+        <div class="turn-popup-text">Твой ход!</div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --red: #e53935;
+  --yellow: #fdd835;
+  --green: #43a047;
+  --blue: #1e88e5;
+  --bg: #1b1140;
+  --bg2: #2d1b69;
+  --card-radius: 14px;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at 50% 0%, var(--bg2), var(--bg));
+  color: #fff;
+  overflow: hidden;
+  user-select: none;
+}
+
+.screen { position: fixed; inset: 0; display: flex; flex-direction: column; }
+.hidden { display: none !important; }
+
+/* ---------- Экран входа ---------- */
+#join-screen { align-items: center; justify-content: center; padding: 20px; }
+.join-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  padding: 28px 24px;
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+.logo {
+  font-size: 52px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--yellow);
+  text-shadow: 3px 3px 0 var(--red), 6px 6px 0 rgba(0,0,0,0.25);
+  transform: rotate(-4deg);
+  margin-bottom: 6px;
+}
+.logo span { color: #fff; font-size: 26px; display: block; transform: rotate(2deg); }
+.subtitle { opacity: 0.85; margin-bottom: 22px; }
+.join-card label { display: block; text-align: left; margin: 14px 4px 6px; font-size: 14px; opacity: 0.9; }
+.join-card label small { opacity: 0.6; }
+.join-card input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: none;
+  font-size: 17px;
+  background: rgba(255,255,255,0.95);
+  color: #222;
+}
+.big-btn {
+  margin-top: 22px;
+  width: 100%;
+  padding: 16px;
+  font-size: 20px;
+  font-weight: 800;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffce3a, #f5a623);
+  color: #3a2400;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #c97e00;
+  transition: transform .05s, box-shadow .05s;
+}
+.big-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #c97e00; }
+.error { color: #ff8a8a; margin-top: 12px; min-height: 20px; font-size: 14px; }
+
+/* ---------- Игровой экран ---------- */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px;
+  background: rgba(0,0,0,0.2);
+}
+.opponents { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.opp {
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.1); padding: 5px 10px; border-radius: 999px;
+  font-size: 15px; font-weight: 600;
+}
+.opp.current { background: var(--green); animation: pulse 1.2s infinite; }
+.opp .opp-name { max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badge {
+  background: var(--red); color: #fff; border-radius: 999px;
+  min-width: 26px; height: 26px; padding: 0 7px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 800;
+}
+.dot { width: 10px; height: 10px; border-radius: 50%; background: #888; }
+.dot.online { background: #4caf50; box-shadow: 0 0 8px #4caf50; }
+.turn {
+  font-weight: 800; font-size: 16px; padding: 6px 14px; border-radius: 999px;
+  background: rgba(255,255,255,0.12);
+}
+.turn.you { background: var(--green); animation: pulse 1.2s infinite; }
+@keyframes pulse { 0%,100%{ box-shadow:0 0 0 0 rgba(67,160,71,.6);} 50%{ box-shadow:0 0 0 10px rgba(67,160,71,0);} }
+
+.table {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  position: relative;
+}
+.pile { display: flex; align-items: center; gap: 28px; }
+.color-indicator {
+  width: 60px; height: 12px; border-radius: 999px; background: #555; transition: background .3s;
+}
+
+/* ---------- Карты ---------- */
+.card {
+  width: 88px; height: 128px;
+  border-radius: var(--card-radius);
+  background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900;
+  position: relative;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+  border: 4px solid #fff;
+}
+.card .inner {
+  position: absolute; inset: 6px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+}
+.card .big { font-size: 54px; color: #fff; text-shadow: 2px 2px 0 rgba(0,0,0,0.25); }
+.card .corner { position: absolute; font-size: 18px; color: #fff; font-weight: 900; }
+.card .corner.tl { top: 4px; left: 8px; }
+.card .corner.br { bottom: 4px; right: 8px; transform: rotate(180deg); }
+
+.card.red   .inner, .card.red.solid   { background: var(--red); }
+.card.yellow .inner, .card.yellow.solid { background: var(--yellow); }
+.card.green .inner, .card.green.solid { background: var(--green); }
+.card.blue  .inner, .card.blue.solid  { background: var(--blue); }
+.card.yellow .big, .card.yellow .corner { color: #5a4500; text-shadow: 1px 1px 0 rgba(255,255,255,.3); }
+
+.card.wild .inner {
+  background: conic-gradient(var(--red) 0 25%, var(--yellow) 0 50%, var(--green) 0 75%, var(--blue) 0);
+}
+
+/* колода (рубашка) */
+.card.back {
+  background: var(--bg2);
+  border-color: #fff;
+  cursor: pointer;
+}
+.card.back::after {
+  content: 'UNO'; position: absolute; inset: 6px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg); border-radius: 9px;
+  color: var(--yellow); font-size: 20px; font-weight: 900;
+  transform: rotate(-18deg); letter-spacing: 1px;
+}
+.deck-count {
+  position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
+  background: #000; color:#fff; font-size: 12px; padding: 2px 8px; border-radius: 999px; z-index: 2;
+}
+
+.discard-card { transform: rotate(-3deg); }
+
+/* рука */
+.hand-area { padding: 14px 8px 22px; background: rgba(0,0,0,0.18); }
+.hand {
+  display: flex; gap: 8px; overflow-x: auto; padding: 8px 12px 14px;
+  scroll-behavior: smooth; min-height: 150px; align-items: center;
+}
+.hand::-webkit-scrollbar { height: 6px; }
+.hand::-webkit-scrollbar-thumb { background: rgba(255,255,255,.3); border-radius: 3px; }
+.hand .card { flex: 0 0 auto; transition: transform .12s; }
+.hand .card.playable { cursor: pointer; box-shadow: 0 0 0 3px #fff, 0 6px 16px rgba(0,0,0,.4); }
+.hand .card.playable:active { transform: translateY(-14px) scale(1.05); }
+.hand .card.disabled { opacity: 0.45; filter: grayscale(0.4); }
+
+/* симво­лы спецкарт */
+.sym { font-size: 40px; line-height: 1; }
+.plus2 { font-size: 38px; }
+
+/* ---------- Оверлеи ---------- */
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+  display: flex; align-items: center; justify-content: center; z-index: 50;
+  backdrop-filter: blur(3px);
+}
+.picker-box, .win-box, .wait-box {
+  background: var(--bg2); border-radius: 22px; padding: 26px;
+  text-align: center; max-width: 340px; width: 86%;
+  box-shadow: 0 20px 50px rgba(0,0,0,.5);
+}
+.picker-box p { font-size: 20px; margin-bottom: 18px; font-weight: 700; }
+.picker-colors { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pick { height: 80px; border-radius: 14px; border: 4px solid #fff; cursor: pointer; }
+.pick[data-color=red] { background: var(--red); }
+.pick[data-color=yellow] { background: var(--yellow); }
+.pick[data-color=green] { background: var(--green); }
+.pick[data-color=blue] { background: var(--blue); }
+.pick:active { transform: scale(0.94); }
+
+#win-emoji { font-size: 70px; animation: bounce 0.8s infinite; }
+@keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-12px);} }
+.win-box h2 { font-size: 30px; margin: 8px 0 22px; }
+
+.spinner {
+  width: 46px; height: 46px; margin: 0 auto 18px;
+  border: 5px solid rgba(255,255,255,.2); border-top-color: var(--yellow);
+  border-radius: 50%; animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.wait-box .hint { font-size: 14px; opacity: 0.7; margin-top: 12px; }
+
+/* лобби */
+.lobby-box h2 { font-size: 26px; margin-bottom: 16px; }
+.lobby-players { list-style: none; margin: 0 0 14px; padding: 0; }
+.lobby-players li {
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(255,255,255,0.08); border-radius: 12px;
+  padding: 12px 16px; margin-bottom: 8px; font-size: 18px; font-weight: 600;
+}
+.lobby-box .hint { font-size: 14px; opacity: 0.75; margin-bottom: 6px; }
+.big-btn:disabled { opacity: 0.5; box-shadow: 0 6px 0 #c97e00; cursor: default; }
+
+.lobby-players li .lobby-name { flex: 1; text-align: left; }
+.bot-tag {
+  font-size: 12px; font-weight: 700; opacity: 0.85;
+  background: rgba(255,255,255,0.18); padding: 2px 8px; border-radius: 999px;
+}
+.remove-bot {
+  background: transparent; border: none; color: #ff8a8a; font-size: 16px;
+  cursor: pointer; padding: 0 2px; line-height: 1;
+}
+.bot-controls { display: flex; gap: 8px; margin-bottom: 14px; }
+.bot-controls select {
+  flex: 1; padding: 10px; border-radius: 10px; border: none;
+  font-size: 15px; background: rgba(255,255,255,0.95); color: #222;
+}
+.mini-btn {
+  padding: 10px 14px; border: none; border-radius: 10px; cursor: pointer;
+  font-size: 15px; font-weight: 700; background: #ffce3a; color: #3a2400;
+  box-shadow: 0 3px 0 #c97e00;
+}
+.mini-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #c97e00; }
+.mini-btn:disabled { opacity: 0.5; cursor: default; box-shadow: 0 3px 0 #c97e00; }
+
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: rgba(0,0,0,0.85); color: #fff; padding: 12px 20px; border-radius: 999px;
+  font-size: 15px; z-index: 60; max-width: 90%; text-align: center;
+  transition: opacity .3s; pointer-events: none;
+}
+
+/* всплывающее окно «Твой ход» */
+.turn-popup {
+  position: fixed; inset: 0; z-index: 65;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
+}
+.turn-popup-box {
+  background: var(--green);
+  color: #fff;
+  padding: 26px 46px;
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: 0 16px 50px rgba(0,0,0,.5);
+  border: 5px solid #fff;
+  animation: turnpop .45s cubic-bezier(.2,1.3,.4,1);
+}
+.turn-popup-emoji { font-size: 56px; line-height: 1; }
+.turn-popup-text { font-size: 30px; font-weight: 900; margin-top: 6px; text-shadow: 2px 2px 0 rgba(0,0,0,.25); }
+@keyframes turnpop {
+  0% { transform: scale(0.3); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.turn-popup.fade { opacity: 0; transition: opacity .35s; }
+
+/* конфетти */
+.confetti { position: fixed; top: -10px; width: 10px; height: 14px; z-index: 70; pointer-events: none; }
+
+@media (min-width: 700px) {
+  .card { width: 104px; height: 150px; }
+  .card .big { font-size: 64px; }
+}
