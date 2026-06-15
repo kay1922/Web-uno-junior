@@ -508,12 +508,18 @@ function applyPlay(room, idx, card, chosenColor) {
   if (card.kind === 'skip') {
     const skipped = room.players[nextIndex(room, idx, 1)];
     notify(room, `${me.name} пропускает ход игрока ${skipped.name} ⊘`);
+    if (isConnected(skipped)) {
+      send(skipped.ws, { type: 'notice', emoji: '⊘', title: 'Пропуск хода', text: `${me.name} пропускает твой ход` });
+    }
     nextTurn = nextIndex(room, idx, 2); // следующий пропускает ход
   } else if (card.kind === 'draw2') {
     const victim = room.players[nextIndex(room, idx, 1)];
     const drawn = drawFromDeck(room, 2);
     victim.hand.push(...drawn);
     notify(room, `${victim.name} берёт 2 карты (+2)`);
+    if (isConnected(victim)) {
+      send(victim.ws, { type: 'notice', emoji: '🃏', title: '+2', text: `${me.name} сыграл(а) +2 — ты берёшь 2 карты и пропускаешь ход` });
+    }
     nextTurn = nextIndex(room, idx, 2); // следующий берёт карты и пропускает ход
   }
 

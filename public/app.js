@@ -70,6 +70,9 @@ function onMessage(msg) {
       pendingWildId = msg.cardId;
       $('color-picker').classList.remove('hidden');
       break;
+    case 'notice':
+      showNotice(msg);
+      break;
   }
 }
 
@@ -361,20 +364,41 @@ function showTurnPopup() {
 
 // короткий звуковой сигнал (приятно для ребёнка, не обязателен)
 let audioCtx = null;
-function beep() {
+function tone(f1, f2) {
   try {
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
     const o = audioCtx.createOscillator();
     const g = audioCtx.createGain();
     o.connect(g); g.connect(audioCtx.destination);
     o.type = 'sine';
-    o.frequency.setValueAtTime(660, audioCtx.currentTime);
-    o.frequency.setValueAtTime(880, audioCtx.currentTime + 0.1);
+    o.frequency.setValueAtTime(f1, audioCtx.currentTime);
+    o.frequency.setValueAtTime(f2, audioCtx.currentTime + 0.1);
     g.gain.setValueAtTime(0.15, audioCtx.currentTime);
     g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
     o.start();
     o.stop(audioCtx.currentTime + 0.25);
   } catch (_) {}
+}
+function beep() { tone(660, 880); }   // бодрый «динь» — твой ход
+function buzz() { tone(420, 300); }   // нисходящий — тебя «наказали»
+
+let noticeTimer = null;
+function showNotice(msg) {
+  $('notice-emoji').textContent = msg.emoji || '❗';
+  $('notice-title').textContent = msg.title || '';
+  $('notice-text').textContent = msg.text || '';
+  const p = $('notice-popup');
+  p.classList.remove('hidden', 'fade');
+  const box = p.querySelector('.notice-box');
+  box.style.animation = 'none';
+  void box.offsetWidth;
+  box.style.animation = '';
+  buzz();
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => {
+    p.classList.add('fade');
+    setTimeout(() => p.classList.add('hidden'), 350);
+  }, 2000);
 }
 
 function confetti() {
