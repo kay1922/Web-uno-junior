@@ -160,8 +160,9 @@ function render() {
   // активный цвет
   $('color-indicator').style.background = state.activeColor ? COLOR_VAR[state.activeColor] : '#555';
 
-  // счётчик колоды
+  // счётчик колоды + блокировка, когда уже взял карту и надо ходить
   $('deck-count').textContent = state.deckCount;
+  $('deck').classList.toggle('locked', !!state.mustPlay);
 
   // рука
   const hand = $('hand');
@@ -270,8 +271,10 @@ function playCard(card, chosenColor) {
 }
 
 $('deck').addEventListener('click', () => {
-  if (state && state.yourTurn && !state.winner) {
+  if (state && state.yourTurn && !state.winner && !state.mustPlay) {
     ws.send(JSON.stringify({ type: 'draw' }));
+  } else if (state && state.mustPlay) {
+    toast('Ты уже взял карту — теперь сходи');
   }
 });
 

@@ -147,6 +147,7 @@ html, body {
   border-color: #fff;
   cursor: pointer;
 }
+.card.back.locked { opacity: 0.4; cursor: default; }
 .card.back::after {
   content: 'UNO'; position: absolute; inset: 6px;
   display: flex; align-items: center; justify-content: center;

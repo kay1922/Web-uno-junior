@@ -149,6 +149,7 @@ function nextIndex(room, from, steps = 1) {
 function beginTurn(room, index) {
   room.turn = index;
   room.turnSeq++;
+  room.hasDrawn = false; // новый ход — карту в этом ходу ещё не брали
 }
 
 function isConnected(p) {
@@ -180,6 +181,7 @@ function broadcastState(room) {
       activeColor: room.activeColor,
       top: top || null,
       yourTurn: room.started && room.turn === i && !room.winner,
+      mustPlay: room.started && !room.winner && room.turn === i && !!room.hasDrawn,
       currentIndex: room.started && !room.winner ? room.turn : -1,
       turnSeq: room.turnSeq,
       players: roster,
@@ -431,6 +433,10 @@ function handleMessage(ws, msg) {
   const me = room.players[myIndex];
 
   if (msg.type === 'draw') {
+    if (room.hasDrawn) {
+      send(ws, { type: 'error', message: 'Ты уже взял карту — теперь нужно походить' });
+      return;
+    }
     applyDraw(room, myIndex);
     broadcastState(room);
     return;
@@ -465,8 +471,9 @@ function applyDraw(room, idx) {
   const drawn = drawFromDeck(room, 1)[0];
   if (drawn) me.hand.push(drawn);
   if (drawn && canPlay(drawn, room.activeColor, top)) {
-    // взятой картой можно сразу походить — ход остаётся за игроком
+    // взятой картой можно сразу походить — ход остаётся, но повторно брать нельзя
     notify(room, `${me.name} берёт карту и может ею походить`);
+    room.hasDrawn = true;
   } else {
     notify(room, `${me.name} берёт карту`);
     beginTurn(room, nextIndex(room, idx, 1));
